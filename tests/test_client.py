@@ -115,3 +115,9 @@ def test_no_key_raises_before_any_call(fake):
 
 def test_the_key_is_never_in_repr():
     assert "ais_test" not in repr(AiService(URL, "ais_test"))
+
+
+def test_pulse_asks_the_service(fake, ai):
+    fake.answer = Answer(200, {"turn": "production", "workers": []})
+    assert ai.pulse() == {"turn": "production", "workers": []}
+    assert (fake[0]["method"], fake[0]["url"], fake[0]["headers"]) == ("GET", URL + "/pulse", KEY)

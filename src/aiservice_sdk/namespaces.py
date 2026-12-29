@@ -75,7 +75,7 @@ class DecisionBatches(_Namespace):
         "properties": {…}}}]. The schema's ``description`` is what the model is told; each field's says what it holds.
         ``items``: [{"input": {…} or "text", "input_type": "dict" | "text" | "html", "metadata": {your ids}}].
         ``mode``: "decision" (default; ``provider`` "openai_decisions" or "jev") or "structured" (``provider``
-        "openai", ``model``, ``batched`` for half price within 24 h).
+        "openai", ``model``, ``batched`` for half price within 24 h) or "echo" (free, no model: the input comes back).
         """
         body = {"user_id": user_id, "callback_url": callback_url, "mode": mode, "schemas": schemas, "items": items}
         if provider:

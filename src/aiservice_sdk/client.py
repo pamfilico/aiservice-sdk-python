@@ -84,3 +84,10 @@ class AiService:
         if response.status_code != 200:
             raise AiServiceError(f"GET /health: HTTP {response.status_code}", status=response.status_code)
         return response.json()
+
+    def pulse(self) -> dict:
+        """Is the work moving? Totals of the whole service: ``turn`` (whose workers take the work), ``workers`` seen in
+        the last 90 s, ``works`` (waiting, oldest_waiting_at, running, done_last_hour, failed_last_hour,
+        last_finished_at, …), ``webhooks`` not delivered, ``paused_providers``, and ``test`` (works sent with
+        user_id "pulse", counted apart and deleted after a day)."""
+        return self.request("GET", "/pulse")

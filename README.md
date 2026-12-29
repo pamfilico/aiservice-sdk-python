@@ -63,6 +63,7 @@ receipt["batch_id"]         # keep it
 |---|---|---|
 | `decision` (default) | `openai_decisions` (default), `jev` | a decision model answers each field; the schema needs a 0–1 number or a string enum |
 | `structured` | `openai` | an ordinary model writes the whole JSON; `model` (default `gpt-4o-mini`), `batched=True` for half price within 24 h |
+| `echo` | `echo` | free, no model: the input comes back, for trying the whole flow |
 
 ## Items and metadata
 
@@ -108,6 +109,13 @@ ai.usage.get(group_by="user_id,mode")    # {"rows": [...], "total": {"works": ..
 
 Ask before posting a big batch: `ai.providers.credits("openai")` answers
 `{"can_answer": false, "code": "no_credits", "note": "OpenAI has no credits left", …}` when the account is empty.
+
+## Is the work moving?
+
+`pulse()` answers with totals of the whole service: the workers seen in the last 90 seconds, what waits and since when,
+what finished in the last hour, webhooks that could not be delivered, and paused providers. `health` only says the API
+is up. Send a free `echo` item with `user_id` `"pulse"` now and then: it is counted apart, under `test`, and deleted
+after a day.
 
 ## Errors
 
