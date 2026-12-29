@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aiservice-sdk-python"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python SDK for the AI service: post decision batches (your schema, your inputs, your metadata), get a receipt at once, the answers back by webhook"
 readme = "README.md"
 license = {text = "MIT"}

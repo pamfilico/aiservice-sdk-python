@@ -5,6 +5,7 @@
     keys              GET /keys
     decision_batches  POST /decision-batches · GET /decision-batches/{id}
     works             GET /works (one page, or every page)
+    providers         GET /providers/{key}/credits
     usage             GET /usage
 
 Only what an app does while it runs. Setting an account up (users, apps, environments, keys, pausing) is the
@@ -113,6 +114,14 @@ class Works(_Namespace):
             after = page.get("next_after")
             if not after:
                 return
+
+
+class Providers(_Namespace):
+    def credits(self, provider: str = "openai") -> dict:
+        """Can the provider answer now? Ask before posting a big batch. Example with an empty account:
+        {"provider": "openai", "can_answer": False, "code": "no_credits", "note": "OpenAI has no credits left", …}.
+        Raises AiServiceError with status 502 when the provider could not be asked."""
+        return self._call("GET", f"/providers/{provider}/credits")
 
 
 class Usage(_Namespace):

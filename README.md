@@ -104,6 +104,11 @@ for work in ai.works.iterate(state="failed"):
 ai.usage.get(group_by="user_id,mode")    # {"rows": [...], "total": {"works": ..., "cost_usd": ...}}
 ```
 
+## Credits
+
+Ask before posting a big batch: `ai.providers.credits("openai")` answers
+`{"can_answer": false, "code": "no_credits", "note": "OpenAI has no credits left", …}` when the account is empty.
+
 ## Errors
 
 Every refusal raises `AiServiceError` with `status` and the service's `detail`: `401` no or wrong key, `403` a scope

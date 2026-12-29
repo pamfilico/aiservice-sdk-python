@@ -4,6 +4,11 @@ Versions are git tags (`vX.Y.Z`); install one with
 `poetry add "git+https://github.com/pamfilico/aiservice-sdk-python.git#vX.Y.Z"`. The version is also in
 `pyproject.toml` and `aiservice_sdk.__version__`: change all three together.
 
+## v0.2.0
+
+- `providers.credits("openai")`: can the provider answer now, or is the account out of credits.
+- A work the service could not run for lack of credits is `failed` with `reason` `no_credits`.
+
 ## v0.1.0
 
 - `AiService(api_url, api_key)`, the service's routes in namespaces: `account.me`, `apps.list|get`, `keys.list`,

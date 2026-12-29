@@ -3,4 +3,4 @@ from aiservice_sdk.client import AiService
 from aiservice_sdk.errors import AiServiceError
 
 __all__ = ["AiService", "AiServiceError"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

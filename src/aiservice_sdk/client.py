@@ -8,6 +8,7 @@
     ai.keys.list()
     ai.decision_batches.create(user_id, callback_url, schemas, items, mode, provider, model, batched) · get(id)
     ai.works.page(**filters) · list(**filters) · iterate(**filters)
+    ai.providers.credits("openai")
     ai.usage.get(group_by, app_id, environment_id, since, until)
 
 Why an SDK with its own address and key: the service can be installed anywhere, so the SDK knows no address of its
@@ -26,7 +27,7 @@ from typing import Any
 import requests
 
 from aiservice_sdk.errors import AiServiceError
-from aiservice_sdk.namespaces import Account, Apps, DecisionBatches, Keys, Usage, Works
+from aiservice_sdk.namespaces import Account, Apps, DecisionBatches, Keys, Providers, Usage, Works
 
 #: Seconds per call: the service answers at once (the models are asked after the answer)
 TIMEOUT = 20
@@ -42,6 +43,7 @@ class AiService:
         self.keys = Keys(self)
         self.decision_batches = DecisionBatches(self)
         self.works = Works(self)
+        self.providers = Providers(self)
         self.usage = Usage(self)
 
     def __repr__(self) -> str:

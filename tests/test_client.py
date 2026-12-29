@@ -57,6 +57,7 @@ ITEM = {"input": "Title: Velo Corner", "input_type": "text", "metadata": {"item_
     (lambda ai: ai.decision_batches.get("b-1"), "GET", "/decision-batches/b-1", None, None),
     (lambda ai: ai.works.page(metadata={"customer": "c-42"}, state="waiting"), "GET", "/works",
      {"metadata": '{"customer": "c-42"}', "state": "waiting"}, None),
+    (lambda ai: ai.providers.credits(), "GET", "/providers/openai/credits", None, None),
     (lambda ai: ai.usage.get(group_by="user_id,mode"), "GET", "/usage", {"group_by": "user_id,mode"}, None),
 ])
 def test_each_method_asks_its_route(fake, ai, call, method, path, params, body):
