@@ -4,6 +4,11 @@ Versions are git tags (`vX.Y.Z`); install one with
 `poetry add "git+https://github.com/pamfilico/aiservice-sdk-python.git#vX.Y.Z"`. The version is also in
 `pyproject.toml` and `aiservice_sdk.__version__`: change all three together.
 
+## v0.4.0
+
+- `works.waiting(...)`: what is not answered yet, filtered, a page at a time, with the total.
+- `works.now(work_id)`: do not wait for the batch price, ask it live.
+
 ## v0.3.0
 
 - `pulse()`: is the work moving (workers alive, what waits, what finished, webhooks not delivered).

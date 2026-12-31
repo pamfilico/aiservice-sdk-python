@@ -121,3 +121,13 @@ def test_pulse_asks_the_service(fake, ai):
     fake.answer = Answer(200, {"turn": "production", "workers": []})
     assert ai.pulse() == {"turn": "production", "workers": []}
     assert (fake[0]["method"], fake[0]["url"], fake[0]["headers"]) == ("GET", URL + "/pulse", KEY)
+
+
+def test_what_waits_and_asking_one_now(fake, ai):
+    fake.answer = Answer(200, {"works": [], "total": 0, "page": 2, "page_size": 25})
+    assert ai.works.waiting(user_id="c-1", lane="batched", search=["a", "b"], page=2)["total"] == 0
+    assert (fake[0]["method"], fake[0]["url"]) == ("GET", URL + "/works/waiting")
+    assert fake[0]["params"] == {"user_id": "c-1", "lane": "batched", "search": ["a", "b"], "page": 2, "page_size": 25}
+    fake.answer = Answer(200, {"moved": 1, "outcome": "asked_now"})
+    assert ai.works.now("w-1", user_id="c-1")["outcome"] == "asked_now"
+    assert (fake[1]["method"], fake[1]["url"], fake[1]["params"]) == ("POST", URL + "/works/w-1/now", {"user_id": "c-1"})

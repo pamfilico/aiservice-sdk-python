@@ -4,7 +4,7 @@
     apps              GET /apps · GET /apps/{id}
     keys              GET /keys
     decision_batches  POST /decision-batches · GET /decision-batches/{id}
-    works             GET /works (one page, or every page)
+    works             GET /works (one page, or every page) · GET /works/waiting · POST /works/{id}/now
     providers         GET /providers/{key}/credits
     usage             GET /usage
 
@@ -114,6 +114,23 @@ class Works(_Namespace):
             after = page.get("next_after")
             if not after:
                 return
+
+
+    def waiting(self, user_id: str | None = None, lane: str | None = None, state: str | None = None,
+                schema_id: str | None = None, search: str | list[str] | None = None, page: int = 1,
+                page_size: int = 25) -> dict:
+        """What is not answered yet, the longest waiting first: {"works": [...], "total": 41, "page": 1, "page_size":
+        25}. ``user_id``: your own user on the batch; ``lane``: "batched" (half price, within 24 h) or "live";
+        ``search``: any of these in the metadata or the schema_id."""
+        params = {"user_id": user_id, "lane": lane, "state": state, "schema_id": schema_id, "search": search or None,
+                  "page": page, "page_size": page_size}
+        return self._call("GET", "/works/waiting", params=_without_empty(params))
+
+    def now(self, work_id: str, user_id: str | None = None) -> dict:
+        """Do not wait for the batch price: ask this work live, at the normal price, with everything sent in the same
+        provider batch. Example: {"moved": 2, "outcome": "asked_now"}; "answering", "already_live" and "finished" moved
+        nothing. Asking twice is safe. ``user_id``: only when it was posted for this user of yours (else 404)."""
+        return self._call("POST", f"/works/{work_id}/now", params=_without_empty({"user_id": user_id}))
 
 
 class Providers(_Namespace):
